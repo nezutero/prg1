@@ -23,6 +23,15 @@ public class Exe3 {
         System.out.println("]");
     }
 
+    public static int[] fusion(int[] arr1, int[] arr2) {
+        int[] result = new int[arr1.length + arr2.length];
+        for (int i = 0; i < result.length; i++) {
+            result[i] = arr1[i];
+            result[i + 1] = arr2[i];
+        }
+        return result;
+    }
+
     public static void main(String[] args) {
         int[] arr1 = new int[] { 1, 8, 6, 4, 5, 1, 3, 5, 2 };
         int[] arr2 = new int[] { 0, 7, 4, 0, 0, 10, 30, 50, 20 };
