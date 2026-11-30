@@ -1,8 +1,8 @@
 public class Exe1 {
     public static int[] miroirCopie(int[] tab) {
         int[] result = new int[tab.length];
-        for (int i = 0; i < result.length; i++) {
-            result[i] = tab[result.length - i - 1];
+        for (int i = 0; i < tab.length; i++) {
+            result[i] = tab[tab.length - i - 1];
         }
         return result;
     }

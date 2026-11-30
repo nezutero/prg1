@@ -48,16 +48,18 @@ public class Exe3 {
         return result;
     }
 
-    public static void afficheHistoVert(int[] arr) {
+    public static void afficheHistoHoriz(int[] arr) {
         for (int i = 0; i < arr.length; i++) {
             if (i < 10) {
                 System.out.print(i + "  ");
-            } else if (i >= 10) {
+            } else {
                 System.out.print(i + " ");
             }
+
             for (int j = 0; j < arr[i]; j++) {
                 System.out.print("*");
             }
+
             System.out.println();
         }
     }
@@ -65,41 +67,39 @@ public class Exe3 {
     public static int findTheBiggestValue(int[] arr) {
         int biggest = 0;
         for (int i = 0; i < arr.length - 1; i++) {
-            for (int j = i + 1; j < arr.length - 1; j++) {
-                if (arr[i] < arr[j]) {
-                    biggest = arr[j];
-                }
+            if (arr[i] > biggest) {
+                biggest = arr[i];
             }
         }
         return biggest;
     }
-    
-    // TODO
-    public static void afficheHistoHoriz(int[] arr) {
+
+    public static void afficheHistoVert(int[] arr) {
         int biggest = findTheBiggestValue(arr);
 
-        for (int i = 0; i < arr.length; i++) {
-            for (int j = 0; j < biggest; j++) {
-                if (arr[i] > 0) {
-                    if (biggest - arr[i] > 0) {
-                        System.out.print("*");
-                    } else if (biggest - arr[i] == 0) {
-                        System.out.print(" ");
-                    }
-                } else if (arr[i] == 0) {
-                    System.out.print(" ");
+        for (int j = biggest; j > 0; j--) {
+            for (int i = 0; i < arr.length; i++) {
+                if (arr[i] >= j) {
+                    System.out.print("*  ");
+                } else {
+                    System.out.print("   ");
                 }
             }
-            System.out.print(i + " ");
+            System.out.println();
         }
-        System.out.println();
 
+        for (int i = 0; i < arr.length; i++) {
+            System.out.printf("%-3d", i);
+        }
+
+        System.out.println();
     }
 
     public static void main(String[] args) {
         int[] notes = { 6, 11, 13, 16, 12, 8, 9, 7, 12, 9, 8, 10, 14, 11,
                 9, 1, 6, 4, 19, 17, 12, 13, 4, 0, 5, 9, 10, 11 };
-        // afficheHistoVert(histogramme(bubbleSort(notes)));
+        afficheHistoVert(histogramme(bubbleSort(notes)));
+        System.out.println("-------");
         afficheHistoHoriz(histogramme(bubbleSort(notes)));
     }
 }
