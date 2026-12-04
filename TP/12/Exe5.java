@@ -1,5 +1,9 @@
 public class Exe5 {
-
+    // La fonction n'est pas correcte pour toutes les chaînes de chiffres, car le
+    // type int possède une capacité limitée. Si le nombre représenté dépasse
+    // Integer.MAX_VALUE, un dépassement de capacité se produit. Pour remédier à ce
+    // problème, on peut vérifier les dépassements de capacité ou utiliser un type
+    // comme BigInteger.
     public static int conversionEntier(String s) {
         int result = 0;
 
