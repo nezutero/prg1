@@ -1,13 +1,17 @@
-package fr.istic.prg1.tp12;
-
 public class Exe5 {
 
-	// TODO fonction conversionEntier
-	// Attention, on souhaite que vous programmiez vous-même la conversion !
+    public static int conversionEntier(String s) {
+        int result = 0;
 
-	public static void main(String[] args) {
-		// TODO
+        for (int i = 0; i < s.length(); i++) {
+            int digit = Character.getNumericValue(s.charAt(i));
+            result = result * 10 + digit;
+        }
 
-	}
+        return result;
+    }
 
+    public static void main(String[] args) {
+        System.out.println(conversionEntier("2147483647"));
+    }
 }
